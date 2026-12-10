@@ -1,23 +1,27 @@
 # SapphireIQ Movie Explorer
 
-A responsive movie discovery app built with React, React Router, Tailwind CSS, and the TMDB API.
+Responsive movie discovery application built with React, Vite, React Router, Tailwind CSS, and TMDB.
 
-## Setup
-1. Create a free TMDB API key at https://www.themoviedb.org/settings/api.
-2. Copy `.env.example` to `.env` and add your key.
-3. Run:
-
+## Run locally
 ```bash
 npm install
+cp .env.example .env
+# Add your TMDB API key to VITE_TMDB_API_KEY
 npm run dev
 ```
+PowerShell: `Copy-Item .env.example .env`.
 
-## Features
-- Trending and popular movie rows
-- Debounced movie search
-- Movie detail routes with overview, cast, and trailer
-- Favourites saved in localStorage
-- Infinite scroll for movie discovery
-- Loading, empty, and error states
+## Modules
+1. **Setup, API key & movie rows** — Vite, TMDB utilities, env key, reusable cards, Trending and Popular.
+2. **Search with debounce** — controlled search, custom `useDebounce`, loading/error/empty states.
+3. **Routing & movie details** — React Router, `/movie/:id`, overview, cast and YouTube trailer.
+4. **Favourites, infinite scroll & polish** — Context API, localStorage, IntersectionObserver, responsive layout.
 
-Do not commit your real API key. See `.env.example`.
+## Routes
+- `/` — Trending and Popular
+- `/discover` — Infinite-scroll catalogue
+- `/search` — Debounced search
+- `/movie/:id` — Movie detail
+- `/favorites` — Saved favourites
+
+The app reads `VITE_TMDB_API_KEY` from `.env`. Never commit your actual key; `.env` is ignored by Git. Movie metadata and images are from TMDB. This independent project is not endorsed or certified by TMDB.
