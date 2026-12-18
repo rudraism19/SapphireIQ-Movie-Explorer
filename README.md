@@ -10,9 +10,7 @@ A responsive movie discovery application built with React, Vite, React Router, T
 
 ## Tech stack
 
-- React 18
-- Vite 6
-- React Router
+- React 18, Vite 6 and React Router
 - Tailwind CSS 4 with Vite plugin
 - Lucide React
 - TMDB REST API
@@ -47,8 +45,9 @@ A responsive movie discovery application built with React, Vite, React Router, T
 ├── .gitignore
 ├── index.html
 ├── package.json
-├── README.md
 ├── public/
+├── vercel.json
+├── README.md
 └── src/
     ├── components/
     ├── context/
@@ -71,19 +70,9 @@ npm install
 cp .env.example .env
 ```
 
-PowerShell:
+PowerShell: `Copy-Item .env.example .env`.
 
-```powershell
-Copy-Item .env.example .env
-```
-
-Create a TMDB account and obtain an API key from https://www.themoviedb.org/settings/api. Set the key in `.env`:
-
-```env
-VITE_TMDB_API_KEY=your_tmdb_api_key
-```
-
-Start the development server:
+Create a TMDB API key at https://www.themoviedb.org/settings/api and set `VITE_TMDB_API_KEY` in `.env`. Then run:
 
 ```bash
 npm run dev
@@ -126,11 +115,11 @@ Requests are made through the shared `tmdb()` service utility.
 
 ## Tests and quality checks
 
-No automated unit or browser test suite is currently included. The repository contains a GitHub Actions build workflow. Run lint and build locally, and manually test all routes, invalid movie IDs, API errors, empty search results, retry behavior, favourite persistence and infinite-scroll loading. Check 375px, 768px and desktop widths.
+No automated unit or browser test suite is currently included. GitHub Actions runs lint and production build checks. Manually test all routes, invalid movie IDs, API errors, empty search results, retry behavior, favourite persistence and infinite-scroll loading. Check 375px, 768px and desktop widths.
 
 ## Deployment
 
-Deploy the Vite application to Vercel or Netlify. Configure `VITE_TMDB_API_KEY` in the hosting dashboard and use `npm run build` with `dist` as the output directory. Configure SPA rewrites so direct visits and refreshes on `/movie/:id`, `/discover`, `/search` and `/favorites` resolve to `index.html`.
+Deploy to Vercel with the repository root as the project root, build command `npm run build`, output directory `dist`, and `VITE_TMDB_API_KEY` configured in the project environment settings. The included `vercel.json` rewrites client-side routes to `index.html` so direct navigation and refreshes work.
 
 **Live URL:** Not verified. Add the tested deployment URL before submission.
 
